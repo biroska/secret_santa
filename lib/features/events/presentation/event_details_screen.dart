@@ -295,6 +295,8 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                             _buildRevealedParticipantCards(),
                           if (shouldShowRevealBanner)
                             const SizedBox(height: 12),
+                          _buildGiftListCard(),
+                          const SizedBox(height: 12),
                           Row(
                             crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
@@ -793,6 +795,57 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     } finally {
       _removeDrawLoadingOverlay();
     }
+  }
+
+  Widget _buildGiftListCard() {
+    final appColors = AppColors.of(context);
+    return AppCard(
+      color: appColors.infoContainer,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 40),
+        child: Row(
+          children: [
+            Icon(
+              Icons.card_giftcard_outlined,
+              color: appColors.onInfoContainer,
+              size: 20,
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Lista de presentes',
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: appColors.onInfoContainer,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                  Text(
+                    'Veja ou adicione sugestões de presentes',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: appColors.onInfoContainer,
+                      fontSize: 11,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Icon(
+              Icons.chevron_right_rounded,
+              color: appColors.onInfoContainer,
+              size: 20,
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Future<bool> _confirmRevealWithDeviceUnlock() async {
