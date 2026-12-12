@@ -1,5 +1,6 @@
 import '../../../widgets/app_snack_bar.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:local_auth/local_auth.dart';
@@ -667,6 +668,14 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
   }
 
   Future<bool> _confirmDrawUnlock() async {
+    if (kIsWeb) {
+      AppSnackBar.error(
+        context,
+        'Realizar sorteio está disponível somente no app mobile.',
+      );
+      return false;
+    }
+
     final localAuth = LocalAuthentication();
 
     try {
@@ -787,6 +796,14 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
   }
 
   Future<bool> _confirmRevealWithDeviceUnlock() async {
+    if (kIsWeb) {
+      AppSnackBar.error(
+        context,
+        'Revelar o participante está disponível somente no app mobile.',
+      );
+      return false;
+    }
+
     final localAuth = LocalAuthentication();
 
     try {
@@ -827,7 +844,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
   Widget _buildAdminDrawCard() {
     final appColors = AppColors.of(context);
     return AppCard(
-      onTap: _showDrawConfirmationDialog,
+      onTap: kIsWeb || _isDrawLoading ? null : _showDrawConfirmationDialog,
       color: appColors.successContainer,
       padding: const EdgeInsets.fromLTRB(18, 12, 12, 10),
       child: Row(
@@ -856,9 +873,15 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   height: 1.3,
                 ),
                 children: [
-                  TextSpan(text: 'Realizar sorteio\n'),
                   TextSpan(
-                    text: 'Após confirmar, o evento não poderá ser alterado.',
+                    text: kIsWeb
+                        ? 'Sorteio disponível no app mobile\n'
+                        : 'Realizar sorteio\n',
+                  ),
+                  TextSpan(
+                    text: kIsWeb
+                        ? 'A confirmação segura ainda não está disponível na Web.'
+                        : 'Após confirmar, o evento não poderá ser alterado.',
                     style: TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
                   ),
                 ],
@@ -874,7 +897,7 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
     final colorScheme = Theme.of(context).colorScheme;
     final appColors = AppColors.of(context);
     return AppCard(
-      onTap: _isFriendRevealLoading ? null : _revealMyFriend,
+      onTap: kIsWeb || _isFriendRevealLoading ? null : _revealMyFriend,
       color: colorScheme.errorContainer,
       padding: const EdgeInsets.fromLTRB(18, 18, 18, 16),
       child: Row(
@@ -889,9 +912,15 @@ class _EventDetailsScreenState extends State<EventDetailsScreen> {
                   height: 1.3,
                 ),
                 children: [
-                  TextSpan(text: 'O Sorteio Já Aconteceu!\n'),
                   TextSpan(
-                    text: 'Revele o seu amigo secreto',
+                    text: kIsWeb
+                        ? 'Acesse no app mobile\n'
+                        : 'O Sorteio Já Aconteceu!\n',
+                  ),
+                  TextSpan(
+                    text: kIsWeb
+                        ? 'A confirmação segura ainda não está disponível na Web.'
+                        : 'Revele o seu amigo secreto',
                     style: TextStyle(fontSize: 11, fontWeight: FontWeight.w400),
                   ),
                 ],
